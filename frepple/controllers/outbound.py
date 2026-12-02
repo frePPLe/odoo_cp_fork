@@ -2819,6 +2819,12 @@ class exporter(object):
                         if code:
                             i.name = code
             item = self.product_product.get(i.product_id.id, None)
+
+            # Make sure the product has the manufacturing route defined
+            # Otherwise we won't pull its BOM
+            if not any(route.name == "Manufacture" for route in i.product_id.route_ids):
+                continue
+
             if not item or not location:
                 continue
 
