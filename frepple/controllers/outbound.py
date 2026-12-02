@@ -1088,11 +1088,14 @@ class exporter(object):
         }
         self.route_mto = None
         self.route_buy = None
+        self.route_manufacture = None
         for k, v in self.routes.items():
             if v["name"] == "Replenish on Order (MTO)":
                 self.route_mto = k
             elif v["name"] == "Buy":
                 self.route_buy = k
+            elif v["name"] == "Manufacture":
+                self.route_manufacture = k
         for i in self.generator.getData(
             "product.template",
             search=[("type", "not in", ("service", "consu"))],
@@ -1446,6 +1449,11 @@ class exporter(object):
             product_template = self.product_templates.get(i["product_tmpl_id"][0], None)
             if not product_template:
                 continue
+            can_manufacture = self.route_manufacture in product_template["route_ids"]
+
+            if not can_manufacture:
+                continue
+
             uom_factor = self.convert_qty_uom(
                 1.0, i["product_uom_id"], i["product_tmpl_id"][0]
             )
@@ -2819,14 +2827,6 @@ class exporter(object):
                         if code:
                             i.name = code
             item = self.product_product.get(i.product_id.id, None)
-
-            # Make sure the product has the manufacturing route defined
-            # Otherwise we won't pull its BOM
-            if not any(
-                route.name == "Manufacture"
-                for route in i.product_id.product_tmpl_id.route_ids
-            ):
-                continue
 
             if not item or not location:
                 continue
