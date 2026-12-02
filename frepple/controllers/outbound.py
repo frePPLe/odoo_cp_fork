@@ -2822,7 +2822,10 @@ class exporter(object):
 
             # Make sure the product has the manufacturing route defined
             # Otherwise we won't pull its BOM
-            if not any(route.name == "Manufacture" for route in i.product_id.route_ids):
+            if not any(
+                route.name == "Manufacture"
+                for route in i.product_id.product_tmpl_id.route_ids
+            ):
                 continue
 
             if not item or not location:
