@@ -2517,7 +2517,7 @@ class exporter(object):
                                 quantity_to_subtract += linked_mos[i["id"]][mo]
 
                         if qty - quantity_to_subtract > 0:
-                            yield '<operationplan reference=%s ordertype="PO" start="%s" end="%s" quantity="%f" status="confirmed">' "<item name=%s/><location name=%s/><supplier name=%s/>%s%s%s</operationplan>\n" % (
+                            yield '<operationplan reference=%s ordertype="PO" start="%s" end="%s" quantity="%f" status="confirmed">' "<item name=%s/><location name=%s/><supplier name=%s/>%s%s%s%s</operationplan>\n" % (
                                 quoteattr(po_line_reference),
                                 start,
                                 end,
@@ -2544,6 +2544,16 @@ class exporter(object):
                                         % quoteattr(odoo_state.get(i.order_id.state))
                                     )
                                     if i.order_id.state
+                                    else ""
+                                ),
+                                (
+                                    (
+                                        '<stringproperty name="receipt_status" value=%s/>'
+                                        % quoteattr(
+                                            odoo_state.get(i.order_id.receipt_status)
+                                        )
+                                    )
+                                    if i.order_id.receipt_status
                                     else ""
                                 ),
                             )
@@ -2627,7 +2637,7 @@ class exporter(object):
                                 + linked_mos[i["id"]][mo]
                             )
                             tmpl = self.product_templates[item["template"]]
-                            yield '<operationplan reference=%s %sordertype="PO" start="%s" end="%s" quantity="%f" status="confirmed">' "<item name=%s uom=%s/><location name=%s/><supplier name=%s/>%s%s</operationplan>\n" % (
+                            yield '<operationplan reference=%s %sordertype="PO" start="%s" end="%s" quantity="%f" status="confirmed">' "<item name=%s uom=%s/><location name=%s/><supplier name=%s/>%s%s%s</operationplan>\n" % (
                                 quoteattr("%s - %s for %s" % (j.name, i.id, mo)),
                                 "batch=%s " % quoteattr(batch) if batch else "",
                                 start,
@@ -2653,11 +2663,21 @@ class exporter(object):
                                     if i.order_id.state
                                     else ""
                                 ),
+                                (
+                                    (
+                                        '<stringproperty name="receipt_status" value=%s/>'
+                                        % quoteattr(
+                                            odoo_state.get(i.order_id.receipt_status)
+                                        )
+                                    )
+                                    if i.order_id.receipt_status
+                                    else ""
+                                ),
                             )
                             quantity_to_subtract += linked_mos[i["id"]][mo]
 
                     if qty - quantity_to_subtract > 0:
-                        yield '<operationplan reference=%s ordertype="PO" start="%s" end="%s" quantity="%f" status="confirmed">' "<item name=%s/><location name=%s/><supplier name=%s/>%s%s</operationplan>\n" % (
+                        yield '<operationplan reference=%s ordertype="PO" start="%s" end="%s" quantity="%f" status="confirmed">' "<item name=%s/><location name=%s/><supplier name=%s/>%s%s%s</operationplan>\n" % (
                             quoteattr("%s - %s" % (j.name, i.id)),
                             start,
                             end,
@@ -2679,6 +2699,16 @@ class exporter(object):
                                     % quoteattr(odoo_state.get(i.order_id.state))
                                 )
                                 if i.order_id.state
+                                else ""
+                            ),
+                            (
+                                (
+                                    '<stringproperty name="receipt_status" value=%s/>'
+                                    % quoteattr(
+                                        odoo_state.get(i.order_id.receipt_status)
+                                    )
+                                )
+                                if i.order_id.receipt_status
                                 else ""
                             ),
                         )
