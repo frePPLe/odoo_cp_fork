@@ -2549,9 +2549,7 @@ class exporter(object):
                                 (
                                     (
                                         '<stringproperty name="receipt_status" value=%s/>'
-                                        % quoteattr(
-                                            odoo_state.get(i.order_id.receipt_status)
-                                        )
+                                        % quoteattr(i.order_id.receipt_status)
                                     )
                                     if i.order_id.receipt_status
                                     else ""
@@ -2666,9 +2664,7 @@ class exporter(object):
                                 (
                                     (
                                         '<stringproperty name="receipt_status" value=%s/>'
-                                        % quoteattr(
-                                            odoo_state.get(i.order_id.receipt_status)
-                                        )
+                                        % quoteattr(i.order_id.receipt_status)
                                     )
                                     if i.order_id.receipt_status
                                     else ""
@@ -2704,9 +2700,7 @@ class exporter(object):
                             (
                                 (
                                     '<stringproperty name="receipt_status" value=%s/>'
-                                    % quoteattr(
-                                        odoo_state.get(i.order_id.receipt_status)
-                                    )
+                                    % quoteattr(i.order_id.receipt_status)
                                 )
                                 if i.order_id.receipt_status
                                 else ""
