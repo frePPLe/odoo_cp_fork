@@ -2781,7 +2781,13 @@ class exporter(object):
                     workorder_dates[j.id] = date_planned
 
                 if i.delivered_date or i.received_date:
-                    workorder_po_dates[j.id] = (i.delivered_date, i.received_date)
+                    workorder_po_dates[j.id] = (
+                        i.delivered_date,  # date
+                        i.received_date,  # date
+                        i.purchase_id.po_date,  # datetime
+                        i.purchase_line_id.date_planned,  # datetime
+                        i.purchase_line_id.revised_line_date,  # datetime
+                    )
 
         # import xml.etree.ElementTree as ET
 
@@ -3425,6 +3431,18 @@ class exporter(object):
                         if po_dates[1]:
                             yield '<dateproperty name="po_received_date" value="%sT00:00:00"/>' % (
                                 po_dates[1].strftime("%Y-%m-%d")
+                            )
+                        if po_dates[2]:
+                            yield '<dateproperty name="po_date" value="%s"/>' % (
+                                po_dates[2].strftime("%Y-%m-%dT%H:%M:%S")
+                            )
+                        if po_dates[3]:
+                            yield '<dateproperty name="po_date_planned" value="%s"/>' % (
+                                po_dates[3].strftime("%Y-%m-%dT%H:%M:%S")
+                            )
+                        if po_dates[4]:
+                            yield '<dateproperty name="po_revised_line_date" value="%s"/>' % (
+                                po_dates[4].strftime("%Y-%m-%dT%H:%M:%S")
                             )
                     lrd = last_reservation_date.get("%s - %s" % (suboperation, wo.id))
                     if lrd:
