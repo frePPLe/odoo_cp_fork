@@ -2200,6 +2200,7 @@ class exporter(object):
                     '<doubleproperty name="price_subtotal" value="%s"/>'
                     '<doubleproperty name="price_unit" value="%s"/>'
                     '<stringproperty name="customer_po" value=%s/>'
+                    '<dateproperty name="date_order" value="%s"/>'
                     "</demand>\n"
                 ) % (
                     quoteattr(name),
@@ -2232,6 +2233,11 @@ class exporter(object):
                     quoteattr(
                         j["customer_po_number_id"][1]
                         if j["customer_po_number_id"]
+                        else ""
+                    ),
+                    (
+                        j["date_order"].strftime("%Y-%m-%dT%H:%M:%S")
+                        if j["date_order"]
                         else ""
                     ),
                 )
